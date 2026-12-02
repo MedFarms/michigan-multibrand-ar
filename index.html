@@ -1906,7 +1906,7 @@ function ARDashboard({
       value
     })).sort((a, b) => a.period.localeCompare(b.period));
   }, [filtered, grouping]);
-  const sorted = useMemo(() => filtered.slice().sort((a, b) => b.days - a.days), [filtered]);
+  const sorted = useMemo(() => filtered.slice().sort((a, b) => ((b._date ? b._date.getTime() : 0) - (a._date ? a._date.getTime() : 0)) || (a.days - b.days)), [filtered]);
   const buyerPager = usePager(byBuyer, 12);
   const invPager = usePager(sorted, 25);
 
